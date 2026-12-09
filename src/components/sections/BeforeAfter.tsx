@@ -55,12 +55,56 @@ export function PhotoSet({ t, maxHeight = 420 }: { t: Transformation; maxHeight?
   );
 }
 
-function Shot({ photo, name, grow }: { photo: LabeledPhoto; name: string; grow: number }) {
+/**
+ * Phones and tablets: the photos sit in a frame that hugs them. They go side by
+ * side or stacked, whichever shows them larger in a portrait-ish frame, and are
+ * never cropped. `maxHeight` caps the frame; container units size the content.
+ */
+export function PhotoStage({ t, maxHeight }: { t: Transformation; maxHeight: string }) {
+  const photos = t.photos;
+  // Three or more tall photos are too small in one row: keep Before/After large, the rest below.
+  if (photos.length > 2 && photos.reduce((n, p) => n + ratio(p), 0) > 1.3) {
+    return (
+      <div className="grid w-full gap-2">
+        <Frame photos={photos.slice(0, 2)} name={t.name} maxHeight={maxHeight} />
+        <Frame photos={photos.slice(2)} name={t.name} maxHeight="18rem" />
+      </div>
+    );
+  }
+  return <Frame photos={photos} name={t.name} maxHeight={maxHeight} />;
+}
+
+function Frame({ photos, name, maxHeight }: { photos: LabeledPhoto[]; name: string; maxHeight: string }) {
+  const rs = photos.map(ratio);
+  const rowAspect = rs.reduce((n, r) => n + r, 0);
+  const colAspect = 1 / rs.reduce((n, r) => n + 1 / r, 0);
+  const TARGET = 0.85; // width ÷ height of a phone card's photo area
+  const fit = (a: number) => Math.abs(Math.log(a / TARGET));
+  const stacked = photos.length > 1 && fit(colAspect) < fit(rowAspect);
+  const aspect = stacked ? colAspect : rowAspect;
+  const gaps = (photos.length - 1) * 8;
+  const width = stacked
+    ? `min(100cqw, calc(${aspect.toFixed(4)} * (100cqh - ${gaps}px)))`
+    : `min(100cqw, calc(${aspect.toFixed(4)} * 100cqh + ${gaps}px))`;
+  return (
+    <div className="w-full [container-type:size]" style={{ aspectRatio: aspect, maxHeight }}>
+      <div className="flex h-full items-center justify-center">
+        <div className={`flex gap-2 ${stacked ? "flex-col" : ""}`} style={{ width }}>
+          {photos.map((p) => (
+            <Shot key={p.src} photo={p} name={name} grow={stacked ? undefined : ratio(p)} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Shot({ photo, name, grow }: { photo: LabeledPhoto; name: string; grow?: number }) {
   const label = photo.label;
   return (
     <div
       className="group/shot relative min-w-0 overflow-hidden rounded-[var(--radius-md)] bg-surface-sunk"
-      style={{ flex: `${grow * 100} 1 0%` }}
+      style={grow === undefined ? undefined : { flex: `${grow * 100} 1 0%` }}
     >
       <Image
         src={photo.src}

@@ -5,7 +5,7 @@ import { transformations, type Transformation } from "@/content/proof";
 import { ArrowRight } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { RegisterButton } from "@/components/registration/RegisterButton";
-import { LabPanel, PhotoSet } from "@/components/sections/BeforeAfter";
+import { LabPanel, PhotoSet, PhotoStage } from "@/components/sections/BeforeAfter";
 import { trackProofView } from "@/lib/analytics";
 
 /** Event the outcome cards dispatch to bring a given case into view. */
@@ -44,7 +44,14 @@ function ResultSlide({ t, index, active }: { t: Transformation; index: number; a
       }`}
     >
       {/* Photos (and blood markers), whole and uncropped */}
-      <div className="flex flex-1 items-center justify-center bg-surface-alt p-4 sm:p-6 lg:basis-[56%] lg:p-8">
+      <div className="flex flex-1 items-center justify-center bg-surface-alt p-4 sm:p-6 lg:basis-[56%] lg:p-8 max-lg:flex-none">
+        {/* Phones and tablets: photos in a frame that hugs them, lab panel below */}
+        <div className="grid w-full gap-4 lg:hidden">
+          <PhotoStage t={t} maxHeight={t.labs ? "15rem" : "23rem"} />
+          {t.labs ? <LabPanel labs={t.labs} /> : null}
+        </div>
+        {/* Desktop: unchanged */}
+        <div className="contents max-lg:hidden">
         {t.labs ? (
           <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:items-stretch">
             <div className="w-full max-w-[17rem] sm:w-[44%] sm:max-w-none">
@@ -57,10 +64,11 @@ function ResultSlide({ t, index, active }: { t: Transformation; index: number; a
         ) : (
           <PhotoSet t={t} maxHeight={420} />
         )}
+        </div>
       </div>
 
       {/* Case details */}
-      <div className="flex flex-col justify-center p-5 sm:p-8 lg:basis-[44%] lg:p-10 max-md:text-center">
+      <div className="flex flex-col justify-center p-5 sm:p-8 lg:basis-[44%] lg:p-10 max-lg:justify-start max-md:text-center">
         <p className="eyebrow flex items-center gap-3 text-accent max-md:flex-col max-md:gap-1.5 max-md:justify-center">
           <span className="accent-num text-2xl normal-case tracking-normal">{String(index + 1).padStart(2, "0")}</span>
           {t.outcome}
@@ -189,7 +197,7 @@ export function Results({ eyebrow, title }: { eyebrow: string; title: ReactNode 
           aria-roledescription="carousel"
           aria-label="Client transformations"
           onKeyDown={onKey}
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-[6%] pb-6 outline-none sm:gap-6 sm:px-[9%] md:mt-12 lg:px-[11%] motion-reduce:scroll-auto"
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory items-stretch max-lg:items-start gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-[6%] pb-6 outline-none sm:gap-6 sm:px-[9%] md:mt-12 lg:px-[11%] motion-reduce:scroll-auto"
         >
           {transformations.map((t, i) => (
             <ResultSlide key={t.id} t={t} index={i} active={i === active} />

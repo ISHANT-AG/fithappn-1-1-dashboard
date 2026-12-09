@@ -141,7 +141,7 @@ export const demo = {
       { term: "Session format", value: "Private 1:1, live" },
       { term: "Your coach", value: coach.name },
       { term: "Session fee", value: "Free" },
-      { term: "Appointment", value: "You pick the date & time" },
+      { term: "Appointment", value: "You pick the date & time", short: "You pick the time" },
     ],
     note: "Bring your questions and come ready to discuss your routine.",
   },

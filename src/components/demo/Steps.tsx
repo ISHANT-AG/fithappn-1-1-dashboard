@@ -41,9 +41,9 @@ export function Steps() {
 
         <Reveal className="mt-12 flex flex-col items-center gap-6 text-center md:mt-16">
           <p className="max-w-3xl font-display text-[1.5rem] font-bold leading-snug tracking-[-0.02em] text-balance sm:text-[2rem]">{s.closing}</p>
-          <div>
-            <RegisterButton location="session" variant="primary-on-dark" size="lg" />
-            <p className="mt-3 text-[0.95rem] text-ink-inverse-muted">{demo.ctaNote}</p>
+          <div className="w-full sm:w-auto">
+            <RegisterButton location="session" variant="primary-on-dark" size="lg" className="w-full sm:w-auto" />
+            <p className="mt-3 text-[0.95rem] text-ink-inverse-muted max-md:text-balance">{demo.ctaNote}</p>
           </div>
         </Reveal>
       </div>

@@ -32,11 +32,20 @@ export function BookingDetails() {
           <dl className="mt-5 divide-y divide-line-dark border-y border-line-dark">
             {b.facts.map((f, i) => (
               <div key={f.term} className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="flex items-center gap-3 text-ink-inverse-muted">
+                <dt className="flex shrink-0 items-center gap-3 text-ink-inverse-muted max-sm:gap-2 max-sm:text-[0.95rem]">
                   <span className="text-accent-on-dark">{icons[i]}</span>
                   {f.term}
                 </dt>
-                <dd className="text-right font-display text-lg font-bold tracking-[-0.01em]">{f.value}</dd>
+                <dd className="text-right font-display text-lg font-bold tracking-[-0.01em] max-sm:text-base">
+                  {"short" in f ? (
+                    <>
+                      <span className="max-sm:hidden">{f.value}</span>
+                      <span className="sm:hidden">{f.short}</span>
+                    </>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -46,9 +55,9 @@ export function BookingDetails() {
               variant="primary-on-dark"
               size="lg"
               fullWidth
-              className="max-sm:gap-1.5 max-sm:px-3 max-sm:text-[0.9rem] max-sm:tracking-[0.03em]"
+              className="max-sm:gap-1.5 max-sm:px-3 max-sm:text-[0.95rem] max-sm:tracking-[0.04em]"
             />
-            <p className="mt-3 text-center text-[0.95rem] text-ink-inverse-muted">{demo.ctaNote}</p>
+            <p className="mt-3 text-center text-[0.95rem] text-ink-inverse-muted max-md:text-balance">{demo.ctaNote}</p>
           </div>
         </Reveal>
       </div>

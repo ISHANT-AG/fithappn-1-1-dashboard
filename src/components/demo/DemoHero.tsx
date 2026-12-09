@@ -39,7 +39,7 @@ export function DemoHero() {
             </p>
           </HeroItem>
 
-          <h1 id="hero-title" className="display mt-5 text-[2.6rem] text-ink sm:text-[3.4rem] lg:text-[3.6rem] xl:text-[4.1rem]">
+          <h1 id="hero-title" className="display mt-5 text-[2.6rem] text-ink max-md:text-balance sm:text-[3.4rem] lg:text-[3.6rem] xl:text-[4.1rem]">
             {h.lines.map((line, i) =>
               i === h.lines.length - 1 ? (
                 <em key={line} className="accent-text line-mask mt-1 text-accent" style={{ "--i": i } as React.CSSProperties}>
@@ -60,7 +60,7 @@ export function DemoHero() {
           <HeroItem>
             <div id="hero-cta" className="mt-8">
               <RegisterButton location="hero" size="lg" className="w-full max-sm:min-h-13 max-sm:px-4 max-sm:text-base sm:w-auto" />
-              <p className="mt-3 text-[0.95rem] leading-snug text-ink">{demo.ctaNote}</p>
+              <p className="mt-3 text-[0.95rem] leading-snug text-ink max-md:text-balance">{demo.ctaNote}</p>
             </div>
           </HeroItem>
         </HeroEntrance>
@@ -95,7 +95,7 @@ function SessionCard() {
   const h = demo.hero;
   return (
     <div className="relative grid overflow-hidden rounded-[var(--radius-lg)] bg-surface-sunk shadow-[0_40px_80px_-50px_#17191c99] ring-1 ring-line sm:grid-cols-[0.92fr_1.08fr]">
-      <div className="relative min-h-[17rem] sm:min-h-0">
+      <div className="relative min-h-[15rem] sm:min-h-0">
         <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-10 rounded-t-full bg-white/70" />
         <Image
           src="/images/kshitij-roy-portrait.webp"

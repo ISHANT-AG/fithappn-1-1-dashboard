@@ -43,7 +43,7 @@ export function ReadFirst() {
             <p className="text-lg leading-relaxed text-ink-muted">{r.closing}</p>
             <div className="mt-6">
               <RegisterButton location="read-first" size="lg" className="w-full sm:w-auto" />
-              <p className="mt-3 text-[0.95rem] text-ink-muted">{demo.ctaNote}</p>
+              <p className="mt-3 text-[0.95rem] text-ink-muted max-md:text-balance">{demo.ctaNote}</p>
             </div>
           </Reveal>
         </div>

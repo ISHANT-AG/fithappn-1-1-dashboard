@@ -57,7 +57,7 @@ export function Discuss() {
             ))}
           </ul>
           <div className="relative mt-auto border-t border-white/25 pt-6 max-lg:mt-8">
-            <p className="font-display text-2xl font-bold tracking-[-0.02em]">{a.signoff}</p>
+            <p className="font-display text-2xl font-bold tracking-[-0.02em] max-md:text-balance">{a.signoff}</p>
             <p className="mt-1 text-ink-inverse/85">{a.signoffSub}</p>
           </div>
         </Reveal>

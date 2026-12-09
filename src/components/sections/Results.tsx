@@ -61,7 +61,7 @@ function ResultSlide({ t, index, active }: { t: Transformation; index: number; a
 
       {/* Case details */}
       <div className="flex flex-col justify-center p-5 sm:p-8 lg:basis-[44%] lg:p-10 max-md:text-center">
-        <p className="eyebrow flex items-center gap-3 text-accent max-md:justify-center">
+        <p className="eyebrow flex items-center gap-3 text-accent max-md:flex-col max-md:gap-1.5 max-md:justify-center">
           <span className="accent-num text-2xl normal-case tracking-normal">{String(index + 1).padStart(2, "0")}</span>
           {t.outcome}
         </p>
@@ -219,7 +219,7 @@ export function Results({ eyebrow, title }: { eyebrow: string; title: ReactNode 
         </div>
 
         <div className="mt-10 flex justify-center">
-          <RegisterButton location="results" size="lg" />
+          <RegisterButton location="results" size="lg" className="w-full sm:w-auto" />
         </div>
       </div>
     </section>
